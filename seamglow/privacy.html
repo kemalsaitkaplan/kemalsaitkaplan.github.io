@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Public privacy page for the stores: host this file together with privacy.js (nothing else is needed). ?lang=tr picks a language. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seamglow – Privacy</title>
+<style>
+body{margin:0;background:#120e2b;color:#dcd6ff;font:17px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:30px}h2{font-size:18px;color:#ffe45e;margin:26px 0 4px}p{margin:0}a{color:#7fc2ff}small{display:block;margin-top:28px;color:#a99fd6}
+select{font:inherit;background:#2f2770;color:#fff;border:0;border-radius:10px;padding:8px 12px}
+</style>
+<script src="privacy.js"></script>
+</head>
+<body>
+<main><select id="l" aria-label="Language"></select><div id="t"></div></main>
+<script>
+const names = { en: 'English', tr: 'Türkçe', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', ja: '日本語' };
+const sel = document.getElementById('l'), want = (new URLSearchParams(location.search).get('lang') || navigator.language || 'en').slice(0, 2);
+for (const k in names) sel.add(new Option(names[k], k));
+sel.value = names[want] ? want : 'en';
+const show = () => PRIVACY.render(document.getElementById('t'), sel.value);
+sel.onchange = show; show();
+</script>
+</body>
+</html>

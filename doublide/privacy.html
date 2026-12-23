@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doublide – Privacy</title>
+<style>
+body{margin:0;background:#0b1530;color:#dbe6ff;font:17px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:30px}h2{font-size:18px;color:#ffd34a;margin:26px 0 4px}p{margin:0}a{color:#7fc2ff}small{display:block;margin-top:28px;color:#8fa7d6}
+select{font:inherit;background:#1b3468;color:#fff;border:0;border-radius:10px;padding:8px 12px}
+</style>
+<script>
+(function () {
+  const CONTACT = 'KSK Gameworks, contact.kskstudio@gmail.com';   // publisher name and public contact address
+  const DATE = '2026-12-21';
+  const GOOGLE = 'https://policies.google.com/technologies/partner-sites';
+  const T = {
+    en: { t: 'Privacy', m: 'How Google uses data from apps', c: 'Contact', s: [
+      ['In short', 'Doublide has no accounts and no server of its own. We do not collect or receive your personal data.'],
+      ['On your device', 'Your saved game, records and settings stay on your device. If device backup is on, they may be part of your own backup.'],
+      ['Ads', 'Ads come from Google AdMob. To show them, Google receives your IP address (which can show your approximate location), device and app information, ad interactions and diagnostics. Ads are not personalised, and the app does not use your advertising ID.'],
+      ['Other countries', 'Google may process this data on servers outside your country.'],
+      ['Your choices', 'Where the law requires it, you are asked for your choice before ads are loaded, and you can change it later in Settings. Uninstalling the app deletes what is stored on the device. Depending on where you live, you may have the right to access or delete your data, or to object.'],
+      ['Children', 'Doublide is not directed at children under 13.']] },
+    tr: { t: 'Gizlilik', m: 'Google uygulamalardan gelen verileri nasıl kullanır', c: 'İletişim', s: [
+      ['Kısaca', 'Doublide\'da hesap yok, kendi sunucusu da yok. Kişisel verilerini toplamıyoruz ve bize ulaşmıyor.'],
+      ['Cihazında', 'Kayıtlı oyunun, rekorların ve ayarların cihazında kalır. Cihaz yedekleme açıksa kendi yedeğinin içinde yer alabilir.'],
+      ['Reklamlar', 'Reklamlar Google AdMob\'dan gelir. Reklam gösterebilmek için Google; IP adresini (yaklaşık konumunu gösterebilir), cihaz ve uygulama bilgilerini, reklam etkileşimlerini ve tanılama verilerini alır. Reklamlar kişiselleştirilmez ve uygulama reklam kimliğini kullanmaz.'],
+      ['Yurt dışı', 'Google bu verileri ülken dışındaki sunucularda işleyebilir.'],
+      ['Seçimlerin', 'Kanunun gerektirdiği yerlerde reklamlar yüklenmeden önce tercihin sorulur; sonra Ayarlar\'dan değiştirebilirsin. Uygulamayı kaldırmak cihazda saklananları siler. Yaşadığın yere göre verilerine erişme, sildirme veya itiraz etme hakkın olabilir.'],
+      ['Çocuklar', 'Doublide 13 yaşın altındaki çocuklara yönelik değildir.']] },
+    es: { t: 'Privacidad', m: 'Cómo usa Google los datos de las apps', c: 'Contacto', s: [
+      ['En resumen', 'Doublide no tiene cuentas ni servidor propio. No recopilamos ni recibimos tus datos personales.'],
+      ['En tu dispositivo', 'Tu partida, tus récords y tus ajustes se quedan en tu dispositivo. Si la copia de seguridad está activada, pueden formar parte de tu propia copia.'],
+      ['Anuncios', 'Los anuncios son de Google AdMob. Para mostrarlos, Google recibe tu dirección IP (que puede indicar tu ubicación aproximada), información del dispositivo y de la app, interacciones con anuncios y diagnósticos. Los anuncios no son personalizados y la app no usa tu ID de publicidad.'],
+      ['Otros países', 'Google puede tratar estos datos en servidores fuera de tu país.'],
+      ['Tus opciones', 'Donde la ley lo exige, se te pregunta antes de cargar anuncios y puedes cambiar tu elección en Ajustes. Al desinstalar la app se borra lo guardado en el dispositivo. Según donde vivas, puedes tener derecho a acceder a tus datos, borrarlos u oponerte.'],
+      ['Menores', 'Doublide no está dirigido a menores de 13 años.']] },
+    de: { t: 'Datenschutz', m: 'Wie Google Daten aus Apps verwendet', c: 'Kontakt', s: [
+      ['Kurz gesagt', 'Doublide hat keine Konten und keinen eigenen Server. Wir erheben und erhalten keine personenbezogenen Daten von dir.'],
+      ['Auf deinem Gerät', 'Spielstand, Rekorde und Einstellungen bleiben auf deinem Gerät. Ist die Gerätesicherung aktiv, können sie Teil deiner eigenen Sicherung sein.'],
+      ['Werbung', 'Die Werbung kommt von Google AdMob. Dafür erhält Google deine IP-Adresse (die deinen ungefähren Standort zeigen kann), Geräte- und App-Informationen, Interaktionen mit Werbung und Diagnosedaten. Die Werbung ist nicht personalisiert, und die App verwendet deine Werbe-ID nicht.'],
+      ['Andere Länder', 'Google kann diese Daten auf Servern außerhalb deines Landes verarbeiten.'],
+      ['Deine Wahl', 'Wo das Gesetz es verlangt, wirst du gefragt, bevor Werbung geladen wird, und kannst deine Wahl später in den Einstellungen ändern. Beim Deinstallieren wird alles auf dem Gerät Gespeicherte gelöscht. Je nach Wohnort hast du das Recht auf Auskunft, Löschung oder Widerspruch.'],
+      ['Kinder', 'Doublide richtet sich nicht an Kinder unter 13 Jahren.']] },
+    fr: { t: 'Confidentialité', m: 'Comment Google utilise les données des applis', c: 'Contact', s: [
+      ['En bref', 'Doublide n\'a ni compte ni serveur. Nous ne collectons pas et ne recevons pas tes données personnelles.'],
+      ['Sur ton appareil', 'Ta partie, tes records et tes réglages restent sur ton appareil. Si la sauvegarde de l\'appareil est activée, ils peuvent faire partie de ta propre sauvegarde.'],
+      ['Publicités', 'Les publicités viennent de Google AdMob. Pour les afficher, Google reçoit ton adresse IP (qui peut indiquer ta position approximative), des informations sur l\'appareil et l\'appli, les interactions avec les publicités et des diagnostics. Les publicités ne sont pas personnalisées et l\'appli n\'utilise pas ton identifiant publicitaire.'],
+      ['Autres pays', 'Google peut traiter ces données sur des serveurs situés hors de ton pays.'],
+      ['Tes choix', 'Là où la loi l\'exige, ton choix est demandé avant le chargement des publicités, et tu peux le modifier dans les Réglages. Désinstaller l\'appli efface ce qui est enregistré sur l\'appareil. Selon ton lieu de résidence, tu peux avoir le droit d\'accéder à tes données, de les effacer ou de t\'opposer.'],
+      ['Enfants', 'Doublide ne s\'adresse pas aux enfants de moins de 13 ans.']] },
+    pt: { t: 'Privacidade', m: 'Como o Google usa dados de apps', c: 'Contato', s: [
+      ['Em resumo', 'O Doublide não tem contas nem servidor próprio. Não coletamos nem recebemos seus dados pessoais.'],
+      ['No seu aparelho', 'Seu jogo salvo, recordes e ajustes ficam no aparelho. Se o backup do aparelho estiver ativo, podem fazer parte do seu próprio backup.'],
+      ['Anúncios', 'Os anúncios são do Google AdMob. Para exibi-los, o Google recebe seu endereço IP (que pode indicar sua localização aproximada), informações do aparelho e do app, interações com anúncios e diagnósticos. Os anúncios não são personalizados e o app não usa seu ID de publicidade.'],
+      ['Outros países', 'O Google pode tratar esses dados em servidores fora do seu país.'],
+      ['Suas escolhas', 'Onde a lei exige, perguntamos sua escolha antes de carregar anúncios, e você pode mudá-la nos Ajustes. Desinstalar o app apaga o que está salvo no aparelho. Dependendo de onde você mora, pode ter direito de acessar ou apagar seus dados, ou de se opor.'],
+      ['Crianças', 'O Doublide não é dirigido a menores de 13 anos.']] },
+    it: { t: 'Privacy', m: 'Come Google utilizza i dati delle app', c: 'Contatto', s: [
+      ['In breve', 'Doublide non ha account né un proprio server. Non raccogliamo e non riceviamo i tuoi dati personali.'],
+      ['Sul tuo dispositivo', 'Partita salvata, record e impostazioni restano sul dispositivo. Se il backup del dispositivo è attivo, possono far parte del tuo backup.'],
+      ['Annunci', 'Gli annunci sono di Google AdMob. Per mostrarli, Google riceve il tuo indirizzo IP (che può indicare la tua posizione approssimativa), informazioni su dispositivo e app, interazioni con gli annunci e dati diagnostici. Gli annunci non sono personalizzati e l\'app non usa il tuo ID pubblicità.'],
+      ['Altri paesi', 'Google può trattare questi dati su server fuori dal tuo paese.'],
+      ['Le tue scelte', 'Dove la legge lo richiede, ti viene chiesta una scelta prima di caricare gli annunci e puoi cambiarla nelle Impostazioni. Disinstallando l\'app si cancella ciò che è salvato sul dispositivo. In base a dove vivi, puoi avere il diritto di accedere ai dati, cancellarli od opporti.'],
+      ['Minori', 'Doublide non è rivolto ai minori di 13 anni.']] },
+    ja: { t: 'プライバシー', m: 'アプリのデータをGoogleが使う方法', c: '連絡先', s: [
+      ['概要', 'Doublideにはアカウントも独自のサーバーもありません。個人データを収集したり受け取ったりしません。'],
+      ['端末内のデータ', 'セーブデータ、記録、設定は端末内に保存されます。端末のバックアップがオンの場合、ご自身のバックアップに含まれることがあります。'],
+      ['広告', '広告はGoogle AdMobが配信します。表示のため、GoogleはIPアドレス（おおよその位置がわかる場合があります）、端末とアプリの情報、広告の操作、診断データを受け取ります。広告はパーソナライズされず、アプリは広告IDを使用しません。'],
+      ['国外での処理', 'Googleはこれらのデータをお住まいの国の外にあるサーバーで処理することがあります。'],
+      ['選択と権利', '法律で必要な地域では、広告を読み込む前に選択をお聞きし、後から設定で変更できます。アプリを削除すると端末内のデータは消去されます。お住まいの地域により、データの開示、削除、異議申し立ての権利がある場合があります。'],
+      ['お子様', 'Doublideは13歳未満のお子様を対象としていません。']] },
+    ru: { t: 'Конфиденциальность', m: 'Как Google использует данные приложений', c: 'Контакт', s: [
+      ['Коротко', 'В Doublide нет аккаунтов и собственного сервера. Мы не собираем и не получаем ваши персональные данные.'],
+      ['На устройстве', 'Сохранённая игра, рекорды и настройки остаются на устройстве. Если включено резервное копирование, они могут попасть в вашу собственную копию.'],
+      ['Реклама', 'Рекламу показывает Google AdMob. Для этого Google получает ваш IP-адрес (по нему можно определить примерное местоположение), сведения об устройстве и приложении, действия с рекламой и диагностику. Реклама не персонализирована, приложение не использует рекламный идентификатор.'],
+      ['Другие страны', 'Google может обрабатывать эти данные на серверах за пределами вашей страны.'],
+      ['Ваш выбор', 'Там, где этого требует закон, вас спросят до загрузки рекламы; выбор можно изменить в настройках. При удалении приложения данные на устройстве стираются. В зависимости от места жительства вы можете иметь право на доступ к данным, их удаление или возражение.'],
+      ['Дети', 'Doublide не предназначен для детей младше 13 лет.']] },
+    ko: { t: '개인정보', m: 'Google이 앱의 데이터를 사용하는 방법', c: '연락처', s: [
+      ['요약', 'Doublide에는 계정도 자체 서버도 없습니다. 개인정보를 수집하거나 전달받지 않습니다.'],
+      ['기기 안의 데이터', '저장된 게임, 기록, 설정은 기기에만 보관됩니다. 기기 백업이 켜져 있으면 본인의 백업에 포함될 수 있습니다.'],
+      ['광고', '광고는 Google AdMob이 제공합니다. 광고를 표시하기 위해 Google은 IP 주소(대략적인 위치를 나타낼 수 있음), 기기 및 앱 정보, 광고 상호작용, 진단 데이터를 받습니다. 광고는 맞춤형이 아니며 앱은 광고 ID를 사용하지 않습니다.'],
+      ['국외 처리', 'Google은 이 데이터를 거주 국가 밖의 서버에서 처리할 수 있습니다.'],
+      ['선택과 권리', '법률에서 요구하는 지역에서는 광고를 불러오기 전에 선택을 묻고, 나중에 설정에서 바꿀 수 있습니다. 앱을 삭제하면 기기에 저장된 내용이 지워집니다. 거주 지역에 따라 데이터 열람, 삭제, 거부 권리가 있을 수 있습니다.'],
+      ['어린이', 'Doublide는 13세 미만 어린이를 대상으로 하지 않습니다.']] },
+    zh: { t: '隐私', m: 'Google 如何使用应用中的数据', c: '联系方式', s: [
+      ['概要', 'Doublide 没有账号，也没有自己的服务器。我们不收集也不会收到你的个人数据。'],
+      ['在你的设备上', '游戏存档、纪录和设置只保存在你的设备上。如果开启了设备备份，它们可能会包含在你自己的备份中。'],
+      ['广告', '广告由 Google AdMob 提供。为展示广告，Google 会收到你的 IP 地址（可显示大致位置）、设备和应用信息、广告互动以及诊断数据。广告不是个性化的，应用不使用你的广告 ID。'],
+      ['境外处理', 'Google 可能会在你所在国家/地区以外的服务器上处理这些数据。'],
+      ['你的选择', '在法律要求的地区，加载广告前会先征求你的选择，之后可在设置中更改。卸载应用会删除设备上保存的内容。根据你的居住地，你可能有权访问、删除数据或提出反对。'],
+      ['儿童', 'Doublide 不面向 13 岁以下儿童。']] },
+    id: { t: 'Privasi', m: 'Cara Google menggunakan data dari aplikasi', c: 'Kontak', s: [
+      ['Singkatnya', 'Doublide tidak punya akun maupun server sendiri. Kami tidak mengumpulkan atau menerima data pribadimu.'],
+      ['Di perangkatmu', 'Permainan tersimpan, rekor, dan pengaturan tetap di perangkatmu. Jika cadangan perangkat aktif, semuanya bisa ikut dalam cadanganmu sendiri.'],
+      ['Iklan', 'Iklan berasal dari Google AdMob. Untuk menampilkannya, Google menerima alamat IP (yang dapat menunjukkan perkiraan lokasi), informasi perangkat dan aplikasi, interaksi iklan, serta diagnostik. Iklan tidak dipersonalisasi dan aplikasi tidak memakai ID iklanmu.'],
+      ['Negara lain', 'Google dapat memproses data ini di server di luar negaramu.'],
+      ['Pilihanmu', 'Jika hukum mewajibkannya, pilihanmu ditanyakan sebelum iklan dimuat dan bisa diubah di Pengaturan. Menghapus aplikasi akan menghapus yang tersimpan di perangkat. Tergantung tempat tinggalmu, kamu mungkin berhak mengakses, menghapus, atau menolak pemrosesan data.'],
+      ['Anak-anak', 'Doublide tidak ditujukan untuk anak di bawah 13 tahun.']] },
+    hi: { t: 'गोपनीयता', m: 'Google ऐप्स के डेटा का उपयोग कैसे करता है', c: 'संपर्क', s: [
+      ['संक्षेप में', 'Doublide में न खाते हैं, न हमारा कोई सर्वर। हम आपका निजी डेटा न इकट्ठा करते हैं, न पाते हैं।'],
+      ['आपके डिवाइस पर', 'सेव किया गेम, रिकॉर्ड और सेटिंग्स आपके डिवाइस पर ही रहते हैं। डिवाइस बैकअप चालू हो तो ये आपके अपने बैकअप में शामिल हो सकते हैं।'],
+      ['विज्ञापन', 'विज्ञापन Google AdMob से आते हैं। इन्हें दिखाने के लिए Google को आपका IP पता (जिससे अनुमानित स्थान पता चल सकता है), डिवाइस और ऐप की जानकारी, विज्ञापन से जुड़ी गतिविधि और डायग्नोस्टिक डेटा मिलता है। विज्ञापन आपके हिसाब से नहीं चुने जाते और ऐप आपकी विज्ञापन ID का उपयोग नहीं करता।'],
+      ['दूसरे देश', 'Google इस डेटा को आपके देश के बाहर के सर्वर पर प्रोसेस कर सकता है।'],
+      ['आपके विकल्प', 'जहाँ कानून में ज़रूरी है, विज्ञापन लोड होने से पहले आपकी पसंद पूछी जाती है, जिसे बाद में सेटिंग्स में बदल सकते हैं। ऐप हटाने पर डिवाइस में सेव सब कुछ मिट जाता है। आप जहाँ रहते हैं, उसके अनुसार आपको डेटा देखने, मिटाने या आपत्ति करने का अधिकार हो सकता है।'],
+      ['बच्चे', 'Doublide 13 साल से कम उम्र के बच्चों के लिए नहीं है।']] },
+    ar: { t: 'الخصوصية', m: 'كيف تستخدم Google بيانات التطبيقات', c: 'للتواصل', s: [
+      ['باختصار', 'لا توجد في Doublide حسابات ولا خادم خاص بنا. نحن لا نجمع بياناتك الشخصية ولا نتلقاها.'],
+      ['على جهازك', 'تبقى لعبتك المحفوظة وأرقامك القياسية وإعداداتك على جهازك. إذا كان النسخ الاحتياطي مفعّلًا فقد تكون ضمن نسختك الاحتياطية الخاصة.'],
+      ['الإعلانات', 'تأتي الإعلانات من Google AdMob. لعرضها تتلقى Google عنوان IP (الذي قد يدل على موقعك التقريبي) ومعلومات الجهاز والتطبيق والتفاعل مع الإعلانات وبيانات التشخيص. الإعلانات غير مخصّصة، ولا يستخدم التطبيق معرّف الإعلانات الخاص بك.'],
+      ['دول أخرى', 'قد تعالج Google هذه البيانات على خوادم خارج بلدك.'],
+      ['خياراتك', 'حيث يشترط القانون ذلك، نسألك عن اختيارك قبل تحميل الإعلانات، ويمكنك تغييره لاحقًا من الإعدادات. إلغاء تثبيت التطبيق يحذف ما هو محفوظ على الجهاز. وبحسب مكان إقامتك قد يحق لك الوصول إلى بياناتك أو حذفها أو الاعتراض.'],
+      ['الأطفال', 'لعبة Doublide غير موجّهة للأطفال دون 13 عامًا.']] },
+    vi: { t: 'Quyền riêng tư', m: 'Cách Google sử dụng dữ liệu từ ứng dụng', c: 'Liên hệ', s: [
+      ['Tóm tắt', 'Doublide không có tài khoản và không có máy chủ riêng. Chúng tôi không thu thập hay nhận dữ liệu cá nhân của bạn.'],
+      ['Trên thiết bị của bạn', 'Ván chơi đã lưu, kỷ lục và cài đặt nằm trên thiết bị của bạn. Nếu bật sao lưu thiết bị, chúng có thể nằm trong bản sao lưu của chính bạn.'],
+      ['Quảng cáo', 'Quảng cáo do Google AdMob cung cấp. Để hiển thị, Google nhận địa chỉ IP (có thể cho biết vị trí gần đúng), thông tin thiết bị và ứng dụng, tương tác với quảng cáo và dữ liệu chẩn đoán. Quảng cáo không được cá nhân hóa và ứng dụng không dùng ID quảng cáo của bạn.'],
+      ['Quốc gia khác', 'Google có thể xử lý dữ liệu này trên máy chủ ngoài quốc gia của bạn.'],
+      ['Lựa chọn của bạn', 'Ở nơi luật yêu cầu, bạn được hỏi trước khi tải quảng cáo và có thể đổi lựa chọn trong Cài đặt. Gỡ ứng dụng sẽ xóa những gì lưu trên thiết bị. Tùy nơi bạn sống, bạn có thể có quyền truy cập, xóa dữ liệu hoặc phản đối.'],
+      ['Trẻ em', 'Doublide không dành cho trẻ em dưới 13 tuổi.']] },
+    th: { t: 'ความเป็นส่วนตัว', m: 'Google ใช้ข้อมูลจากแอปอย่างไร', c: 'ติดต่อ', s: [
+      ['สรุป', 'Doublide ไม่มีบัญชีและไม่มีเซิร์ฟเวอร์ของตัวเอง เราไม่เก็บและไม่ได้รับข้อมูลส่วนบุคคลของคุณ'],
+      ['บนอุปกรณ์ของคุณ', 'เกมที่บันทึก สถิติ และการตั้งค่าจะอยู่ในอุปกรณ์ของคุณ หากเปิดการสำรองข้อมูลอุปกรณ์ไว้ ข้อมูลเหล่านี้อาจอยู่ในข้อมูลสำรองของคุณเอง'],
+      ['โฆษณา', 'โฆษณามาจาก Google AdMob เพื่อแสดงโฆษณา Google จะได้รับที่อยู่ IP (ซึ่งอาจบอกตำแหน่งโดยประมาณ) ข้อมูลอุปกรณ์และแอป การโต้ตอบกับโฆษณา และข้อมูลการวินิจฉัย โฆษณาไม่ได้ปรับตามบุคคล และแอปไม่ใช้รหัสโฆษณาของคุณ'],
+      ['ประเทศอื่น', 'Google อาจประมวลผลข้อมูลนี้บนเซิร์ฟเวอร์นอกประเทศของคุณ'],
+      ['ทางเลือกของคุณ', 'ในพื้นที่ที่กฎหมายกำหนด เราจะถามความยินยอมก่อนโหลดโฆษณา และคุณเปลี่ยนได้ภายหลังในการตั้งค่า การถอนการติดตั้งแอปจะลบสิ่งที่บันทึกไว้ในอุปกรณ์ คุณอาจมีสิทธิ์เข้าถึง ลบ หรือคัดค้านการใช้ข้อมูล ทั้งนี้ขึ้นอยู่กับที่ที่คุณอยู่'],
+      ['เด็ก', 'Doublide ไม่ได้มุ่งเป้าไปที่เด็กอายุต่ำกว่า 13 ปี']] },
+  };
+  // fills an element with the text (plain text nodes only, no HTML strings)
+  function render(box, lang) {
+    const d = T[lang] || T.en, add = (tag, text, to) => { const e = document.createElement(tag); e.textContent = text; (to || box).appendChild(e); return e; };
+    box.textContent = ''; box.lang = T[lang] ? lang : 'en'; box.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    add('h1', d.t);
+    for (const [h, p] of d.s) { add('h2', h); add('p', p); }
+    const a = add('a', d.m, add('p', '')); a.href = GOOGLE; a.target = '_blank'; a.rel = 'noopener';
+    if (CONTACT) add('p', d.c + ': ' + CONTACT);
+    add('small', 'Doublide · ' + DATE);
+  }
+  window.PRIVACY = { T, render, title: lang => (T[lang] || T.en).t, hasContact: !!CONTACT };
+})();
+</script>
+</head>
+<body>
+<main><select id="l" aria-label="Language"></select><div id="t"></div></main>
+<script>
+const names = { en: 'English', tr: 'Türkçe', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', ja: '日本語', ru: 'Русский', ko: '한국어', zh: '简体中文', id: 'Indonesia', hi: 'हिन्दी', ar: 'العربية', vi: 'Tiếng Việt', th: 'ไทย' };
+const sel = document.getElementById('l'), want = (new URLSearchParams(location.search).get('lang') || navigator.language || 'en').slice(0, 2);
+for (const k in names) sel.add(new Option(names[k], k));
+sel.value = names[want] ? want : 'en';
+const show = () => PRIVACY.render(document.getElementById('t'), sel.value);
+sel.onchange = show; show();
+</script>
+</body>
+</html>

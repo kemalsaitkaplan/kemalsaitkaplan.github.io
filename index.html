@@ -2,25 +2,135 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KSK Gameworks</title>
-<meta name="description" content="KSK Gameworks makes small, original puzzle games for phones and tablets.">
-<style>
-body{margin:0;min-height:100vh;background:linear-gradient(#0e1d42,#081128) fixed;color:#dbe6ff;font:18px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
-main{max-width:640px;margin:0 auto;padding:56px 20px}
-h1{margin:0;font-size:38px;line-height:1.15;color:#fff}p{margin:10px 0 0}a{color:#7fc2ff}
-.game{display:flex;gap:18px;align-items:center;margin-top:40px;padding:18px;border-radius:22px;background:#16305e}
-.game img{width:88px;height:88px;border-radius:20px;flex:none}.game h2{margin:0;font-size:24px;color:#fff}.game p{margin:2px 0 6px}
-footer{margin-top:44px;color:#8fa7d6;font-size:16px}
-</style>
+<meta name="description" content="KSK Gameworks makes small, original puzzle games for phones and tablets: Seamglow, Glacipop and Doublide.">
+<meta name="theme-color" content="#f4faff">
+<link rel="canonical" href="https://kemalsaitkaplan.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KSK Gameworks">
+<meta property="og:description" content="Small, original puzzle games for phones and tablets: Seamglow, Glacipop and Doublide.">
+<meta property="og:url" content="https://kemalsaitkaplan.github.io/">
+<meta property="og:image" content="https://kemalsaitkaplan.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+
+<header class="ice" id="ice">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke-linecap="round">
+    <path d="M760-20 420 820M1010-20 670 820" stroke="#fff" stroke-width="46" opacity=".5"/>
+    <path d="M-20 720C240 650 420 770 700 715S1080 600 1230 640M-20 210C200 260 330 120 560 150" stroke="#8fbdf0" stroke-width="2.500" opacity=".55"/>
+    <path d="M880 660c70-30 130-20 200-60M120 690c60-12 90-40 150-44M960 170c50 20 110 10 150 40" stroke="#fff" stroke-width="5" opacity=".9"/>
+  </svg>
+  <div class="top">
+    <a href="#ice">KSK Gameworks</a>
+    <nav aria-label="Main"><a href="#games">Games</a><a href="#studio">Contact</a></nav>
+  </div>
+  <button class="stone small yel" style="left:6%;top:14%" aria-label="Flick the yellow stone"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 19 18H1z"/></svg></button>
+  <button class="stone small pur" style="right:8%;top:17%" aria-label="Flick the purple stone"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 1h6v6h6v6h-6v6H7v-6H1V7h6z"/></svg></button>
+  <div class="mid">
+    <div class="row">
+      <button class="stone blu" aria-label="Flick the first K"><b>K</b></button>
+      <button class="stone gre" aria-label="Flick the S"><b>S</b></button>
+      <button class="stone red" aria-label="Flick the last K"><b>K</b></button>
+    </div>
+    <h1 class="word"><span class="sr">KSK </span>GAMEWORKS</h1>
+    <p class="lead">Small, original puzzle games for phones and tablets.<br>Go on, flick a stone.</p>
+  </div>
+</header>
+
 <main>
-<h1>KSK Gameworks</h1>
-<p>Small, original puzzle games for phones and tablets.</p>
-<section class="game"><img src="glacipop/icon.png" alt="">
-<div><h2>Glacipop</h2><p>Flick a stone across the ice. Every hit passes the push on.</p><a href="glacipop/privacy.html">Privacy</a></div></section>
-<footer>Contact: <a href="mailto:contact.kskstudio@gmail.com">contact.kskstudio@gmail.com</a></footer>
+<div id="games">
+<section class="band seams" id="seamglow">
+  <div class="sky" aria-hidden="true"><i style="left:6%;top:14%"></i><i style="left:44%;top:8%;--s:.6;--w:1.3s"></i><i style="left:88%;top:12%;--w:2.2s"></i><i style="left:93%;top:58%;--s:.7;--w:.4s"></i><i style="left:52%;top:88%;--s:.55;--w:1.7s"></i><i style="left:4%;top:80%;--s:.8;--w:2.6s"></i><i style="left:36%;top:46%;--s:.5;--w:.9s"></i>
+    <b style="left:-4%;top:52%;--r:260px"></b><b style="left:70%;top:-10%;--r:340px"></b><b style="left:82%;top:70%;--r:200px"></b><b style="left:30%;top:4%;--r:120px"></b></div>
+  <div class="in">
+   <div class="two">
+    <div class="vase" id="vase" aria-label="A blue vase mended with gold. It breaks and mends by itself; tap it to try." role="img"></div>
+    <div class="text">
+      <h2>Seamglow</h2>
+      <h3>Break it, then mend it with gold.</h3>
+      <p>A calm puzzle inspired by kintsugi, the Japanese art of repairing pottery with gold. Where you tap decides how a piece cracks. Then you put it back together, shard by shard, from the base up.</p>
+      <p>An endless shelf and a journey of 120 levels, from vases and bowls to bottles and goblets, in eight languages.</p>
+      <p class="status">Out now on iPhone and iPad. Coming soon to Android.</p>
+      <!-- Google Play page live: add <a class="btn" href="https://play.google.com/store/apps/details?id=com.kskgameworks.seamglow">Google Play</a> next to the App Store button and change the line above. -->
+      <div class="links"><a class="btn" href="https://apps.apple.com/app/id6849987661">Get it on the App Store</a><button class="btn ghost" id="crack">Break the vase</button></div>
+      <p class="more"><a href="seamglow/support.html">Help</a> <a href="seamglow/privacy.html">Privacy</a></p>
+    </div>
+   </div>
+    <div class="shots" tabindex="0" role="group" aria-label="Seamglow screenshots">
+      <img src="img/seamglow-1.jpg" width="600" height="1304" alt="Dragging blue shards back into a bowl, with gold seams where they are mended">
+      <img src="img/seamglow-2.jpg" width="600" height="1304" alt="A finished golden plate: Mended, Golden Streak times two">
+      <img src="img/seamglow-3.jpg" width="600" height="1304" alt="A plate bursting into shards">
+      <img src="img/seamglow-4.jpg" width="600" height="1304" alt="A bottle being rebuilt from the base up">
+    </div>
+  </div>
+</section>
+
+<section class="band glaci" id="glacipop">
+  <div class="in">
+    <div class="two">
+      <div class="text">
+        <h2>Glacipop</h2><h3>Every hit passes it on.</h3>
+        <p>Flick a stone across the ice. If it hits another stone, it stops and that stone keeps going, so one flick can set off a whole chain. Line up three of a color and they pop.</p>
+        <p class="status">Coming soon to iPhone, iPad and Android.</p>
+        <!-- Store pages live: replace the line above with
+             <div class="links"><a class="btn" href="APP STORE LINK">Get it on the App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kskgameworks.glacipop">Google Play</a></div> -->
+        <div class="links"><a class="btn" href="glacipop/">More about Glacipop</a></div>
+        <p class="more"><a href="glacipop/#help">Help</a> <a href="glacipop/privacy.html">Privacy</a></p>
+      </div>
+      <div class="rink" id="rink" role="img" aria-label="Animation: a blue stone hits a red one, the red one hits a yellow one, and the yellow stone completes a line of three and pops"></div>
+    </div>
+    <div class="shots" tabindex="0" role="group" aria-label="Glacipop screenshots">
+      <img src="img/glacipop-1.jpg" width="600" height="1067" alt="A blue stone hits a red one, which pushes a green one across the board">
+      <img src="img/glacipop-2.jpg" width="600" height="1067" alt="Three yellow stones pop in a diagonal line">
+      <img src="img/glacipop-3.jpg" width="600" height="1067" alt="A charged stone clears a row and a column">
+      <img src="img/glacipop-4.jpg" width="600" height="1067" alt="A combo of seven on a busy board">
+    </div>
+  </div>
+</section>
+
+<section class="band doubl" id="doublide">
+  <div class="in">
+    <div class="two">
+      <div class="merge" id="merge" role="img" aria-label="Animation: a 2 slides into another 2, the new 4 keeps sliding into a 4, and the new 8 slides into an 8 and becomes 16"></div>
+      <div class="text">
+        <h2>Doublide</h2><h3>One throw: 2, 4, 8, 16.</h3>
+        <p>Throw a number tile across the board. If it hits the same number, the two merge and the new tile keeps sliding, ready for the next merge. If it hits a different number, it stops and the other tile keeps going.</p>
+        <p>An endless game with goals, ranks and themes, plus a daily board that is the same for everyone. In 16 languages.</p>
+        <p class="status">Coming soon to iPhone, iPad and Android.</p>
+        <!-- Store pages live: replace the line above with
+             <div class="links"><a class="btn" href="APP STORE LINK">Get it on the App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kskgameworks.doublide">Google Play</a></div> -->
+        <p class="more"><a href="doublide/support.html">Help</a> <a href="doublide/privacy.html">Privacy</a></p>
+      </div>
+    </div>
+    <div class="shots" tabindex="0" role="group" aria-label="Doublide screenshots">
+      <img src="img/doublide-1.jpg" width="600" height="1304" alt="A 2 about to merge its way through 2, 4 and 8">
+      <img src="img/doublide-2.jpg" width="600" height="1304" alt="A different number: the tile stops and the one it hits keeps going">
+      <img src="img/doublide-3.jpg" width="600" height="1304" alt="Super Merge: all equal numbers merge at once">
+      <img src="img/doublide-4.jpg" width="600" height="1304" alt="A 1024 tile lights up the board">
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="band studio" id="studio">
+  <div class="in two">
+    <div><h2>One good rule per game</h2></div>
+    <div class="text">
+      <p style="margin-top:0">KSK Gameworks is an independent game studio. Each game starts from a single rule you can learn in one move, and everything else grows out of it.</p>
+      <p>Questions, bug reports, press or support for a game you have installed:</p>
+      <p><a class="mail" href="mailto:contact.kskstudio@gmail.com">contact.kskstudio@gmail.com</a></p>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer><div class="in"><span>© 2026 KSK Gameworks</span><nav aria-label="Footer"><a href="seamglow/privacy.html">Seamglow privacy</a><a href="glacipop/privacy.html">Glacipop privacy</a><a href="doublide/privacy.html">Doublide privacy</a></nav></div></footer>
+<script src="site.js"></script>
 </body>
 </html>

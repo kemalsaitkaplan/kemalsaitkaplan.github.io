@@ -84,6 +84,7 @@ function playLoop(box, T) {
     s.el.addEventListener('pointerdown', e => {
       if (e.button) return;
       const [x, y] = at(e);
+      endDemo(); played = true;
       s.el.setPointerCapture(e.pointerId); held = s; moved = false; sx = x; sy = y; gx = s.x - x; gy = s.y - y; s.tx = s.x; s.ty = s.y;
       push(s, 0, 0);
     });
@@ -104,13 +105,43 @@ function playLoop(box, T) {
     s.el.addEventListener('pointerup', drop); s.el.addEventListener('pointercancel', drop);
     s.el.addEventListener('keydown', e => {
       const v = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], Enter: [1, 0], ' ': [1, 0] }[e.key];
-      if (v) { e.preventDefault(); push(s, v[0] * 1300, v[1] * 1300); }
+      if (v) { e.preventDefault(); endDemo(); played = true; push(s, v[0] * 1300, v[1] * 1300); }
     });
   }
+  // a hand takes the yellow stone and throws it at the first K: it shows what to do, a few times, until the visitor plays
+  const hand = $('hand'), wait = ms => { clearTimeout(timer); timer = setTimeout(() => demo(false), ms); };
+  let played = false, shows = 0, timer = 0, demoing = 0;
+  function endDemo() { if (demoing) { cancelAnimationFrame(demoing); demoing = 0; if (held === S[0]) held = null; } hand.className = 'hand'; }
+  function demo(asked) {
+    if (!asked && (played || shows > 3)) return;
+    if (demoing || held) return;
+    if (!asked && (raf || document.hidden || scrollY > H * .4)) return wait(1500);
+    shows++;
+    const s = S[0], t = S[2], t0 = performance.now(), go = 700, end = 1150;
+    let ux = 0, uy = 0, x0 = 0, y0 = 0, pull = 0;
+    const put2 = (x, y) => { hand.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; };
+    const tick = now => {
+      const q = now - t0;
+      if (q < go) { put2(s.x, s.y); hand.className = q > go - 250 ? 'hand on press' : 'hand on'; }
+      else if (q < end) {
+        if (held !== s) {
+          const dx = t.x - s.x, dy = t.y - s.y, d = Math.hypot(dx, dy) || 1;
+          ux = dx / d; uy = dy / d; x0 = s.x; y0 = s.y; pull = Math.max(0, Math.min(150, (d - s.r - t.r) * .6));
+          push(s, 0, 0); held = s;
+        }
+        const k = ((q - go) / (end - go)) ** 2;
+        s.tx = x0 + ux * pull * k; s.ty = y0 + uy * pull * k; put2(s.tx, s.ty);
+      } else { demoing = 0; held = null; hand.className = 'hand'; push(s, ux * 1900, uy * 1900); wait(3000); return; }
+      demoing = requestAnimationFrame(tick);
+    };
+    demoing = requestAnimationFrame(tick);
+  }
+  $('try').addEventListener('click', () => demo(true));
+  if (!calm) wait(2000);
   let w0 = 0;
   measure(); w0 = W;
   // phones change the height while scrolling; only a real change of layout puts the stones back
-  new ResizeObserver(() => { if (ice.clientWidth !== w0 || Math.abs(ice.clientHeight - H) > 2) { opening = 0; homing = false; held = null; measure(); w0 = W; } }).observe(ice);
+  new ResizeObserver(() => { if (ice.clientWidth !== w0 || Math.abs(ice.clientHeight - H) > 2) { endDemo(); opening = 0; homing = false; held = null; measure(); w0 = W; } }).observe(ice);
   if (!calm && scrollY < 50) { opening = performance.now(); run(); }
 }
 

@@ -145,6 +145,32 @@ function playLoop(box, T) {
   if (!calm && scrollY < 50) { opening = performance.now(); run(); }
 }
 
+// ---------------- the games: a tab slides its game into view, and a swipe moves the tabs along ----------------
+{
+  const box = $('slides'), tabs = [...$('tabs').children], slides = tabs.map(a => $(a.hash.slice(1)));
+  let now = 0, w0 = box.clientWidth, raf = 0;
+  const mark = i => {
+    if (i === now || !tabs[i]) return;
+    tabs[now].removeAttribute('aria-current'); tabs[now = i].setAttribute('aria-current', 'true');
+    const t = $('tabs'), a = tabs[i]; t.scrollTo({ left: a.offsetLeft - t.offsetLeft - (t.clientWidth - a.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+    history.replaceState(null, '', tabs[i].hash);   // coming back or sharing the address opens the same game
+  };
+  tabs.forEach((a, i) => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    box.scrollTo({ left: i * box.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+    // the slide has to be on screen too: on the first screen only the tabs are
+    const r = box.getBoundingClientRect();
+    if (r.bottom > innerHeight || r.top < 0) $('games').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+  }));
+  box.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (box.clientWidth === w0) mark(Math.round(box.scrollLeft / w0)); }); }, { passive: true });
+  new ResizeObserver(() => { if (box.clientWidth !== w0) { w0 = box.clientWidth; box.scrollTo({ left: now * w0, behavior: 'instant' }); } }).observe(box);
+  // the address names the game, also after coming back from its own page
+  const fromHash = () => { const i = tabs.findIndex(a => a.hash === location.hash); if (i >= 0) { box.scrollTo({ left: i * box.clientWidth, behavior: 'instant' }); mark(i); } };
+  addEventListener('hashchange', fromHash); addEventListener('pageshow', fromHash);
+  fromHash();
+}
+
 // ---------------- Seamglow: the vase comes apart along its own seams ----------------
 {
   const box = $('vase'), btn = $('crack');
@@ -279,4 +305,47 @@ function playLoop(box, T) {
     [5100, null]];
   reset(true);
   playLoop(box, T);
+}
+
+// ---------------- Bumpguin: blue bumps green home, then slides home; drawn with the game's own art.js ----------------
+{
+  const cv = $('floe'), g = cv.getContext('2d'), W = 6, H = 4;
+  const lerp = (a, b, k) => a + (b - a) * k, part = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  // times in ms
+  const GO = 1300, HIT = 1620, HOME = 2150, GO2 = 3100, HOME2 = 3420, END = 5600, LOOP = 6100;
+  let px = 0;
+  const at = (x, y, f) => { g.save(); g.translate((x + .5) * 100, (y + .5) * 100); f(); g.restore(); };
+  const pen = (x, y, o, rot = 0, up = 0, sq = 0) => at(x, y, () => {
+    g.fillStyle = 'rgba(40,80,130,.2)'; ell(g, 0, 36, 28 - up * .3, 8); g.fill();
+    g.translate(0, 36 - up); g.rotate(rot); g.scale(.98 * (1 + sq), .98 * (1 - sq)); g.translate(0, -38); peng(g, o);
+  });
+  const heart = (x, y, t, c) => { for (let i = 0; i < 4; i++) { const k = part(t, i * 130, i * 130 + 1000); if (k > 0 && k < 1) at(x, y, () => { g.globalAlpha = 1 - k; g.translate([-34, 30, -14, 40][i], -26 - k * 46); g.fillStyle = COL[c].c; markPath(g, 1, 8); g.fill(); }); } };
+  function draw(t, now) {
+    g.setTransform(px / (W * 100), 0, 0, px / (W * 100), 0, 0);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { g.fillStyle = (x + y) % 2 ? '#e1f3fd' : '#cfeafa'; g.fillRect(x * 100, y * 100, 100.5, 100.5); }
+    g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 4; g.lineCap = 'round';
+    for (const [x, y] of [[1, 2], [4, 2], [4, 0]]) at(x, y, () => { g.beginPath(); g.moveTo(-8, 20); g.lineTo(20, -8); g.moveTo(10, 22); g.lineTo(24, 8); g.stroke(); });
+    g.lineCap = 'butt';
+    const blink = p => (now / 1000 + p) % 3.4 < .13 ? 'blink' : 'open';
+    at(5, 1, () => drawNest(g, 3)); at(2, 3, () => drawNest(g, 0)); at(4, 3, () => drawNest(g, 2));
+    at(1, 0, () => drawRock(g, 0)); at(5, 3, () => drawSeal(g, now, 1e4, 1)); at(0, 3, () => drawBlock(g));
+    // yellow is home from the start
+    pen(4, 2.93, { c: 2, eye: blink(1.1) }); at(4, 3, () => drawNest(g, 2, true));
+    // green waits, is bumped and slides into its nest
+    const gx = lerp(3, 5, part(t, HIT, HOME)), gh = t >= HOME, gs = t > HIT && !gh, hop = (a) => Math.sin(part(t, a, a + 320) * Math.PI) * 26;
+    pen(gx, gh ? .93 : 1, { c: 3, eye: gs ? 'wide' : gh ? 'happy' : blink(0), lx: gs ? 1 : t > GO ? -1 : 0, flap: gs ? .8 : 0 }, gs ? .16 : 0, gh ? hop(HOME) : 0);
+    if (gh) { at(5, 1, () => drawNest(g, 3, true)); heart(5, 1, t - HOME - 150, 3); }
+    // blue slides in, stops at the bump, then slides down into its own nest
+    const bx = lerp(0, 2, part(t, GO, HIT)), by = lerp(1, 3, part(t, GO2, HOME2)), bh = t >= HOME2, b1 = t > GO && t < HIT, b2 = t > GO2 && !bh, sq = t < GO ? Math.sin(part(t, GO - 380, GO) * Math.PI) * .12 : Math.sin(part(t, HIT, HIT + 260) * Math.PI) * .1;
+    pen(bx, bh ? 2.93 : by, { c: 0, eye: bh ? 'happy' : b2 ? 'wide' : t > HIT && t < HIT + 500 ? 'happy' : blink(2), lx: t < HIT ? 1 : 0, ly: t > GO2 - 500 ? 1 : 0, flap: b1 || b2 ? .8 : 0 }, b1 ? .16 : 0, bh ? hop(HOME2) : 0, sq);
+    if (bh) { at(2, 3, () => drawNest(g, 0, true)); heart(2, 3, t - HOME2 - 150, 0); }
+    const k = part(t, HIT, HIT + 420); if (k > 0 && k < 1) at(2.5, 1, () => { g.globalAlpha = 1 - k; g.strokeStyle = '#fff'; g.lineWidth = 7; ell(g, 0, 0, 22 + 46 * k, 22 + 46 * k); g.stroke(); });
+    // the finished level fades into the first picture of the next round
+    const f = t > END ? part(t, END, LOOP) : 1 - part(t, 0, 300); if (f > 0) { g.globalAlpha = f; g.fillStyle = '#d8effb'; g.fillRect(0, 0, 600, 400); g.globalAlpha = 1; }
+  }
+  let seen = false, raf = 0, t0 = 0;
+  const frame = now => { raf = 0; if (!seen) return; if (!t0 || now - t0 >= LOOP) t0 = now; draw(now - t0, now); raf = requestAnimationFrame(frame); };
+  const size = () => { const w = Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1)); if (w && w !== px) { px = cv.width = w; cv.height = Math.round(w * H / W); draw(calm ? 900 : 300, 900); } };
+  size(); new ResizeObserver(size).observe(cv);
+  if (!calm) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) { t0 = 0; if (!raf) raf = requestAnimationFrame(frame); } }, { threshold: .3 }).observe(cv);
 }

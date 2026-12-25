@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Public support page for the stores (App Store "Support URL"): host this file together with privacy.js. ?lang=tr picks a language. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bumpguin – Help & contact</title>
+<style>
+body{margin:0;background:#0b1530;color:#dbe6ff;font:17px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:30px}h2{font-size:18px;color:#ffd34a;margin:26px 0 4px}p{margin:0}a{color:#7fc2ff}small{display:block;margin-top:28px;color:#8fa7d6}
+select{font:inherit;background:#1b3468;color:#fff;border:0;border-radius:10px;padding:8px 12px}
+</style>
+<script src="privacy.js"></script>
+</head>
+<body>
+<main><select id="l" aria-label="Language"></select><div id="t"></div><p style="margin-top:28px"><a id="p"></a></p></main>
+<script>
+const names = { en: 'English', tr: 'Türkçe', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', ja: '日本語', ru: 'Русский', ko: '한국어', zh: '简体中文', id: 'Indonesia', hi: 'हिन्दी', ar: 'العربية', vi: 'Tiếng Việt', th: 'ไทย' };
+const sel = document.getElementById('l'), want = (new URLSearchParams(location.search).get('lang') || navigator.language || 'en').slice(0, 2);
+for (const k in names) sel.add(new Option(names[k], k));
+sel.value = names[want] ? want : 'en';
+const show = () => { PRIVACY.renderHelp(document.getElementById('t'), sel.value); const p = document.getElementById('p'); p.textContent = PRIVACY.title(sel.value); p.href = 'privacy.html?lang=' + sel.value; };
+sel.onchange = show; show();
+</script>
+</body>
+</html>

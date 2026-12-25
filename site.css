@@ -1,5 +1,5 @@
 /* KSK Gameworks site. No outside fonts, scripts or trackers: the pages load only their own files. */
-:root{color-scheme:light;--navy:#0b1a3c;--ice:#dcedff;--yellow:#ffc23a;
+:root{color-scheme:light;--navy:#0b1a3c;--rail:112px;--ice:#dcedff;--yellow:#ffc23a;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .top nav a:hover{text-decoration:underline}
 
 /* opening: the ice. The stones are laid out here; the script only moves them away from this layout. */
-.ice{position:relative;overflow:hidden;min-height:min(100svh,920px);display:flex;flex-direction:column;background:linear-gradient(168deg,#f4faff 0%,var(--ice) 46%,#a9d2ff 100%)}
+.ice{position:relative;overflow:hidden;min-height:calc(min(100svh,920px) - var(--rail));display:flex;flex-direction:column;background:linear-gradient(168deg,#f4faff 0%,var(--ice) 46%,#a9d2ff 86%)}
 .ice>svg{position:absolute;inset:0;width:100%;height:100%}
 .ice .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px max(5vw,20px) clamp(48px,8vh,96px);pointer-events:none}
 .ice .mid>*{position:relative}
@@ -55,6 +55,21 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .hand{position:absolute;left:0;top:0;z-index:4;width:clamp(48px,5vw,60px);aspect-ratio:1;opacity:0;pointer-events:none;transition:opacity .3s}
 .hand svg{display:block;width:100%;height:100%;fill:#fff;stroke:var(--navy);stroke-width:1.300;stroke-linejoin:round;margin:-8% 0 0 -45%;transform-origin:45% 14%;transition:scale .15s}
 .hand.on{opacity:1}.hand.press svg{scale:.86}
+
+/* the games: a row of tabs, and under it one slide per game. Every slide has the same height, so more games do not make the page longer */
+.rail{height:var(--rail);background:#a9d2ff;display:flex;align-items:flex-end}
+.tabs{display:flex;gap:6px;margin:0 auto;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:0 max(2vw,8px)}
+.tabs::-webkit-scrollbar,.slides::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:14px;height:96px;padding:0 26px 0 18px;border-radius:26px 26px 0 0;font-weight:800;font-size:20px;text-decoration:none;transition:background .25s,color .25s}
+.tabs a:hover{background:rgba(255,255,255,.45)}
+.tabs a[aria-current]{background:var(--tab);color:#fff}
+.tabs a:focus-visible{outline-offset:-6px;outline-color:var(--navy)}.tabs a[aria-current]:focus-visible{outline-color:var(--yellow)}
+.tabs img{width:60px;height:60px;border-radius:14px}
+.slides{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:var(--rail);display:flex;align-items:center;padding:clamp(28px,4.5vw,64px) max(5vw,20px)}
+.slide>.in{flex:1}
+.toy{display:grid;align-items:center}
+.links .btn{white-space:nowrap}
 
 /* Glacipop */
 .glaci{background:linear-gradient(#2160c9,#12306f);color:#fff}
@@ -85,7 +100,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .glint{position:absolute;left:0;top:-7%;width:100%;aspect-ratio:1;pointer-events:none}
 .glint i{position:absolute;width:13%;aspect-ratio:1;translate:-50% -50%;background:#fff6c8;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0}
 .seams{background:linear-gradient(#3b2288,#221250);color:#fff}
-.vase{position:relative;width:100%;max-width:620px;aspect-ratio:1/.86;margin:0 auto}
+.vase{position:relative;width:100%;max-width:500px;aspect-ratio:1/.86;margin:0 auto}
 .vase button{position:absolute;z-index:0;left:0;top:-7%;width:100%;aspect-ratio:1;transition:transform .7s cubic-bezier(.2,.9,.25,1.08)}
 .vase button:focus-visible{outline:0}
 .vase img{width:100%;pointer-events:none}
@@ -108,6 +123,12 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .merge .ring{width:calc(100cqw/5);aspect-ratio:1;border:4px solid #ffe37a;border-radius:24%}
 .merge .pts{font-weight:900;font-size:calc(100cqw/13);color:#ffe37a;-webkit-text-stroke:3px #081a33;paint-order:stroke}
 
+/* Bumpguin: the script draws one small level on the canvas with the drawings of the game (art.js) */
+.bumpg{background:linear-gradient(#c93560,#6f1f55);color:#fff}
+.bumpg .btn{background:#fff;color:#7a1f4c}
+.floe{width:100%;max-width:580px;margin:0 auto;border:clamp(7px,1.2vw,12px) solid #fff;border-radius:clamp(18px,2.4vw,30px);overflow:hidden;background:#cfeafa;box-shadow:0 16px 0 #7db9e0}
+.floe canvas{display:block;width:100%;height:auto}
+
 /* studio */
 .studio{background:var(--yellow)}
 .studio .mail{font-size:clamp(19px,2.6vw,34px);line-height:1.2;font-weight:800;overflow-wrap:anywhere}
@@ -120,11 +141,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
 /* game pages */
 .page .top{color:#fff}
 .page h1{font-size:clamp(52px,13vw,176px);line-height:.95;font-weight:900;letter-spacing:-.035em}
-.page .glaci,.page .seams,.page .doubl{padding-top:clamp(20px,3vw,44px)}
+.page .glaci,.page .seams,.page .doubl,.page .bumpg{padding-top:clamp(20px,3vw,44px)}
 .how{background:var(--ice)}
 .how ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(28px,4vw,52px)}
 .how .stone{--d:72px;display:block;cursor:default;pointer-events:none}
-.seamglow-how{background:#e9e2ff}.doublide-how{background:#d3f1ec}
+.seamglow-how{background:#e9e2ff}.doublide-how{background:#d3f1ec}.bumpguin-how{background:#ffe6ec}
+.how img{width:96px;height:96px}
 .shard{display:block;width:72px;height:72px;background:linear-gradient(135deg,#ffd45c 0 14%,#3f78d8 14%)}
 .s1{clip-path:polygon(8% 0,100% 22%,72% 100%,0 62%)}.s2{clip-path:polygon(0 18%,58% 0,100% 46%,64% 100%,12% 84%)}.s3{clip-path:polygon(20% 0,100% 10%,84% 78%,34% 100%,0 40%)}
 .num{display:grid;place-items:center;width:72px;height:72px;border-radius:14px;padding-bottom:5px;background:var(--f);color:var(--n);box-shadow:inset 0 -6px 0 var(--e);font:900 32px/1 var(--sans)}
@@ -138,6 +160,18 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
   .shots{grid-template-columns:repeat(4,62vw);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px);scroll-padding-inline:max(5vw,20px)}
   .shots img{scroll-snap-align:start}
   .how ul,.help dl{grid-template-columns:minmax(0,1fr)}
-  .sky{bottom:auto;height:min(100vw,520px)}
+  .toy{order:-1}
+  .slide{align-items:flex-start;padding-block:26px 30px}
+  .slide .two{gap:30px}
+  .slide h2{font-size:44px}
+  .slide .links{margin-top:20px}
+  .slide .vase{max-width:256px;margin-block:-6px -14px}
+  .slide .rink,.slide .merge,.slide .floe{max-width:480px}
+}
+@media(max-width:620px){
+  :root{--rail:98px}
+  .tabs{gap:2px}
+  .tabs a{flex-direction:column;justify-content:center;gap:5px;width:calc((100vw - 22px)/4);min-width:82px;height:90px;padding:0;font-size:14px;border-radius:20px 20px 0 0}
+  .tabs img{width:50px;height:50px;border-radius:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}

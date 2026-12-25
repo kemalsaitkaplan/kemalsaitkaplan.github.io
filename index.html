@@ -6,17 +6,17 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KSK Gameworks</title>
-<meta name="description" content="KSK Gameworks makes small, original puzzle games for phones and tablets: Glacipop, Seamglow and Doublide.">
+<meta name="description" content="KSK Gameworks makes small, original puzzle games for phones and tablets: Glacipop, Seamglow, Doublide and Bumpguin.">
 <meta name="theme-color" content="#f4faff">
 <link rel="canonical" href="https://kemalsaitkaplan.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KSK Gameworks">
-<meta property="og:description" content="Small, original puzzle games for phones and tablets: Glacipop, Seamglow and Doublide.">
+<meta property="og:description" content="Small, original puzzle games for phones and tablets: Glacipop, Seamglow, Doublide and Bumpguin.">
 <meta property="og:url" content="https://kemalsaitkaplan.github.io/">
 <meta property="og:image" content="https://kemalsaitkaplan.github.io/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=79b7c22a">
+<link rel="stylesheet" href="site.css?v=e204cedd">
 </head>
 <body>
 
@@ -46,77 +46,75 @@
 </header>
 
 <main>
-<div id="games">
-<section class="band glaci" id="glacipop">
-  <div class="in">
-    <div class="two">
-      <div class="text">
-        <h2>Glacipop</h2><h3>Every hit passes it on.</h3>
-        <p>Flick a stone across the ice. If it hits another stone, it stops and that stone keeps going, so one flick can set off a whole chain. Line up three of a color and they pop.</p>
-        <p class="status">Coming soon to iPhone, iPad and Android.</p>
-        <!-- Store pages live: replace the line above with
-             <div class="links"><a class="btn" href="APP STORE LINK">Get it on the App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kskgameworks.glacipop">Google Play</a></div> -->
-        <div class="links"><a class="btn" href="glacipop/">More about Glacipop</a></div>
-        <p class="more"><a href="glacipop/#help">Help</a> <a href="glacipop/privacy.html">Privacy</a></p>
-      </div>
-      <div class="rink" id="rink" role="img" aria-label="Animation: a blue stone hits a red one, the red one hits a yellow one, and the yellow stone completes a line of three and pops"></div>
+<!-- One tab and one slide per game, in the same order. A new game: copy one of each; the page does not get longer. -->
+<nav class="rail" id="games" aria-label="Games">
+  <div class="tabs" id="tabs">
+    <a href="#glacipop" style="--tab:#2160c9" aria-current="true"><img src="glacipop/icon.png" width="256" height="256" alt="">Glacipop</a>
+    <a href="#seamglow" style="--tab:#3b2288"><img src="seamglow/icon.png" width="256" height="256" alt="">Seamglow</a>
+    <a href="#doublide" style="--tab:#0f7f7a"><img src="doublide/icon.png" width="256" height="256" alt="">Doublide</a>
+    <a href="#bumpguin" style="--tab:#c93560"><img src="bumpguin/icon.png" width="256" height="256" alt="">Bumpguin</a>
+  </div>
+</nav>
+<div class="slides" id="slides">
+
+<section class="slide glaci" id="glacipop" aria-labelledby="t1">
+  <div class="in two">
+    <div class="text">
+      <h2 id="t1">Glacipop</h2><h3>Every hit passes it on.</h3>
+      <p>Flick a stone across the ice. If it hits another stone, it stops and that stone keeps going, so one flick can set off a whole chain. Line up three of a color and they pop.</p>
+      <p class="status">Coming soon to iPhone, iPad and Android.</p>
+      <!-- Store pages live: remove the line above and put these before the "More about" button:
+           <a class="btn" href="APP STORE LINK">Get it on the App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kskgameworks.glacipop">Google Play</a> -->
+      <div class="links"><a class="btn" href="glacipop/">More about Glacipop</a></div>
+      <p class="more"><a href="glacipop/#help">Help</a> <a href="glacipop/privacy.html">Privacy</a></p>
     </div>
-    <div class="shots" tabindex="0" role="group" aria-label="Glacipop screenshots">
-      <img src="img/glacipop-1.jpg" width="600" height="1067" alt="A blue stone hits a red one, which pushes a green one across the board">
-      <img src="img/glacipop-2.jpg" width="600" height="1067" alt="Three yellow stones pop in a diagonal line">
-      <img src="img/glacipop-3.jpg" width="600" height="1067" alt="A charged stone clears a row and a column">
-      <img src="img/glacipop-4.jpg" width="600" height="1067" alt="A combo of seven on a busy board">
-    </div>
+    <div class="toy"><div class="rink" id="rink" role="img" aria-label="Animation: a blue stone hits a red one, the red one hits a yellow one, and the yellow stone completes a line of three and pops"></div></div>
   </div>
 </section>
 
-<section class="band seams" id="seamglow">
-  <div class="sky" aria-hidden="true"><i style="left:6%;top:14%"></i><i style="left:44%;top:8%;--s:.6;--w:1.3s"></i><i style="left:88%;top:12%;--w:2.2s"></i><i style="left:93%;top:58%;--s:.7;--w:.4s"></i><i style="left:52%;top:88%;--s:.55;--w:1.7s"></i><i style="left:4%;top:80%;--s:.8;--w:2.6s"></i><i style="left:36%;top:46%;--s:.5;--w:.9s"></i>
+<section class="slide seams" id="seamglow" aria-labelledby="t2">
+  <div class="sky" aria-hidden="true"><i style="left:1.500%;top:5%"></i><i style="left:44%;top:8%;--s:.6;--w:1.3s"></i><i style="left:92%;top:12%;--w:2.2s"></i><i style="left:95%;top:58%;--s:.7;--w:.4s"></i><i style="left:52%;top:90%;--s:.55;--w:1.7s"></i><i style="left:2%;top:86%;--s:.8;--w:2.6s"></i>
     <b style="left:-4%;top:52%;--r:260px"></b><b style="left:70%;top:-10%;--r:340px"></b><b style="left:82%;top:70%;--r:200px"></b><b style="left:30%;top:4%;--r:120px"></b></div>
-  <div class="in">
-   <div class="two">
-    <div class="vase" id="vase" aria-label="A blue vase mended with gold. It breaks and mends by itself; tap it to try." role="img"></div>
+  <div class="in two">
     <div class="text">
-      <h2>Seamglow</h2>
-      <h3>Break it, then mend it with gold.</h3>
-      <p>A calm puzzle inspired by kintsugi, the Japanese art of repairing pottery with gold. Where you tap decides how a piece cracks. Then you put it back together, shard by shard, from the base up.</p>
-      <p>An endless shelf and a journey of 120 levels, from vases and bowls to bottles and goblets, in eight languages.</p>
+      <h2 id="t2">Seamglow</h2><h3>Break it, then mend it with gold.</h3>
+      <p>A calm puzzle inspired by kintsugi, the Japanese art of repairing pottery with gold. Where you tap decides how a piece cracks. Then you put it back together, shard by shard.</p>
       <p class="status">Out now on iPhone and iPad. Coming soon to Android.</p>
       <!-- Google Play page live: add <a class="btn" href="https://play.google.com/store/apps/details?id=com.kskgameworks.seamglow">Google Play</a> next to the App Store button and change the line above. -->
       <div class="links"><a class="btn" href="https://apps.apple.com/app/id6849987661">Get it on the App Store</a><a class="btn ghost" href="seamglow/">More about Seamglow</a></div>
       <p class="more"><button id="crack">Break the vase</button> <a href="seamglow/support.html">Help</a> <a href="seamglow/privacy.html">Privacy</a></p>
     </div>
-   </div>
-    <div class="shots" tabindex="0" role="group" aria-label="Seamglow screenshots">
-      <img src="img/seamglow-1.jpg" width="600" height="1304" alt="Dragging blue shards back into a bowl, with gold seams where they are mended">
-      <img src="img/seamglow-2.jpg" width="600" height="1304" alt="A finished golden plate: Mended, Golden Streak times two">
-      <img src="img/seamglow-3.jpg" width="600" height="1304" alt="A plate bursting into shards">
-      <img src="img/seamglow-4.jpg" width="600" height="1304" alt="A bottle being rebuilt from the base up">
-    </div>
+    <div class="toy"><div class="vase" id="vase" aria-label="A blue vase mended with gold. It breaks and mends by itself; tap it to try." role="img"></div></div>
   </div>
 </section>
 
-<section class="band doubl" id="doublide">
-  <div class="in">
-    <div class="two">
-      <div class="merge" id="merge" role="img" aria-label="Animation: a 2 slides into another 2, the new 4 keeps sliding into a 4, and the new 8 slides into an 8 and becomes 16"></div>
-      <div class="text">
-        <h2>Doublide</h2><h3>One throw: 2, 4, 8, 16.</h3>
-        <p>Throw a number tile across the board. If it hits the same number, the two merge and the new tile keeps sliding, ready for the next merge. If it hits a different number, it stops and the other tile keeps going.</p>
-        <p>An endless game with goals, ranks and themes, plus a daily board that is the same for everyone. In 16 languages.</p>
-        <p class="status">Coming soon to iPhone, iPad and Android.</p>
-        <!-- Store pages live: replace the line above with
-             <div class="links"><a class="btn" href="APP STORE LINK">Get it on the App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kskgameworks.doublide">Google Play</a></div> -->
-        <div class="links"><a class="btn" href="doublide/">More about Doublide</a></div>
-        <p class="more"><a href="doublide/support.html">Help</a> <a href="doublide/privacy.html">Privacy</a></p>
-      </div>
+<section class="slide doubl" id="doublide" aria-labelledby="t3">
+  <div class="in two">
+    <div class="text">
+      <h2 id="t3">Doublide</h2><h3>One throw: 2, 4, 8, 16.</h3>
+      <p>Throw a number tile across the board. If it hits the same number, the two merge and the new tile keeps sliding, ready for the next merge. If it hits a different number, it stops and the other tile keeps going.</p>
+      <p class="status">Coming soon to iPhone, iPad and Android.</p>
+      <!-- Store pages live: remove the line above and put these before the "More about" button:
+           <a class="btn" href="APP STORE LINK">Get it on the App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kskgameworks.doublide">Google Play</a> -->
+      <div class="links"><a class="btn" href="doublide/">More about Doublide</a></div>
+      <p class="more"><a href="doublide/support.html">Help</a> <a href="doublide/privacy.html">Privacy</a></p>
     </div>
-    <div class="shots" tabindex="0" role="group" aria-label="Doublide screenshots">
-      <img src="img/doublide-1.jpg" width="600" height="1304" alt="A 2 about to merge its way through 2, 4 and 8">
-      <img src="img/doublide-2.jpg" width="600" height="1304" alt="A different number: the tile stops and the one it hits keeps going">
-      <img src="img/doublide-3.jpg" width="600" height="1304" alt="Super Merge: all equal numbers merge at once">
-      <img src="img/doublide-4.jpg" width="600" height="1304" alt="A 1024 tile lights up the board">
+    <div class="toy"><div class="merge" id="merge" role="img" aria-label="Animation: a 2 slides into another 2, the new 4 keeps sliding into a 4, and the new 8 slides into an 8 and becomes 16"></div></div>
+  </div>
+</section>
+
+<section class="slide bumpg" id="bumpguin" aria-labelledby="t4">
+  <div class="in two">
+    <div class="text">
+      <h2 id="t4">Bumpguin</h2><h3>Bump them all the way home.</h3>
+      <p>Penguins on slippery ice slide until something stops them. Bump into another one and you stop, while they keep sliding. Find the moves that bring everyone to the nest of their own color, in 120 levels.</p>
+      <p class="status">Coming soon to iPhone, iPad and Android.</p>
+      <!-- Store pages live: remove the line above and put these before the "More about" button:
+           <a class="btn" href="APP STORE LINK">Get it on the App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.kskgameworks.bumpguin">Google Play</a> -->
+      <div class="links"><a class="btn" href="bumpguin/">More about Bumpguin</a></div>
+      <p class="more"><a href="bumpguin/support.html">Help</a> <a href="bumpguin/privacy.html">Privacy</a></p>
     </div>
+    <div class="toy"><div class="floe" role="img" aria-label="Animation: a blue penguin slides into a green one and stops, the green one slides on into its green nest, and then the blue one slides into its blue nest"><canvas id="floe" width="600" height="400"></canvas></div></div>
   </div>
 </section>
 </div>
@@ -133,7 +131,8 @@
 </section>
 </main>
 
-<footer><div class="in"><span>© 2026 KSK Gameworks</span><nav aria-label="Footer"><a href="glacipop/privacy.html">Glacipop privacy</a><a href="seamglow/privacy.html">Seamglow privacy</a><a href="doublide/privacy.html">Doublide privacy</a></nav></div></footer>
-<script src="site.js?v=6525f32f"></script>
+<footer><div class="in"><span>© 2026 KSK Gameworks</span><nav aria-label="Footer"><a href="glacipop/privacy.html">Glacipop privacy</a><a href="seamglow/privacy.html">Seamglow privacy</a><a href="doublide/privacy.html">Doublide privacy</a><a href="bumpguin/privacy.html">Bumpguin privacy</a></nav></div></footer>
+<script src="art.js?v=e816cbff"></script>
+<script src="site.js?v=7cbb5ce5"></script>
 </body>
 </html>

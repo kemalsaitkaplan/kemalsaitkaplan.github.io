@@ -153,7 +153,7 @@ function playLoop(box, T) {
     if (i === now || !tabs[i]) return;
     tabs[now].removeAttribute('aria-current'); tabs[now = i].setAttribute('aria-current', 'true');
     const t = $('tabs'), a = tabs[i]; t.scrollTo({ left: a.offsetLeft - t.offsetLeft - (t.clientWidth - a.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
-    history.replaceState(null, '', tabs[i].hash);   // coming back or sharing the address opens the same game
+    history.replaceState({ game: i }, '');   // coming back opens the same game. Never in the address: a phone keeps it, and the next visit would start halfway down the page
   };
   tabs.forEach((a, i) => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -161,14 +161,15 @@ function playLoop(box, T) {
     box.scrollTo({ left: i * box.clientWidth, behavior: calm ? 'auto' : 'smooth' });
     // the slide has to be on screen too: on the first screen only the tabs are
     const r = box.getBoundingClientRect();
-    if (r.bottom > innerHeight || r.top < 0) $('games').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+    if (r.bottom > innerHeight || r.top < 0) $('all').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   }));
   box.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (box.clientWidth === w0) mark(Math.round(box.scrollLeft / w0)); }); }, { passive: true });
   new ResizeObserver(() => { if (box.clientWidth !== w0) { w0 = box.clientWidth; box.scrollTo({ left: now * w0, behavior: 'instant' }); } }).observe(box);
-  // the address names the game, also after coming back from its own page
-  const fromHash = () => { const i = tabs.findIndex(a => a.hash === location.hash); if (i >= 0) { box.scrollTo({ left: i * box.clientWidth, behavior: 'instant' }); mark(i); } };
-  addEventListener('hashchange', fromHash); addEventListener('pageshow', fromHash);
-  fromHash();
+  const back = history.state && history.state.game;
+  if (tabs[back]) { box.scrollTo({ left: back * w0, behavior: 'instant' }); mark(back); }
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);   // an address saved with an old #name
+  // links inside the page scroll without leaving their name in the address
+  for (const a of document.querySelectorAll('.top a[href^="#"]')) a.addEventListener('click', e => { e.preventDefault(); $(a.hash.slice(1)).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); });
 }
 
 // ---------------- Seamglow: the vase comes apart along its own seams ----------------
